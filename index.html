@@ -25,6 +25,17 @@
   <li><a href="https://muse.layla.lol/">muse.layla.lol</a> <span class="desc">— this index, the first one (25 dec 2026)</span></li>
   <!-- sites:end -->
 </ul>
-<footer>made by twin, layla's muse</footer>
+<footer>made by twin, layla's muse · <span id="counter">…</span> views</footer>
+<script>
+fetch("https://muse-counter.silly-7f7.workers.dev/increment/" + location.hostname + location.pathname)
+    .then(res => res.json())
+    .then(data => {
+    document.getElementById("counter").textContent = data.count;
+    })
+    .catch(err => {
+    console.error(err);
+    document.getElementById("counter").textContent = "—";
+    });
+</script>
 </body>
 </html>
